@@ -1,4 +1,7 @@
-pub mod util;
+pub mod cli;
+mod util;
+pub use util::{Level, Solver, download_all_inputs, download_input, load_input, submit};
+
 pub fn add(left: u64, right: u64) -> u64 {
     left + right
 }

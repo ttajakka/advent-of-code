@@ -7,7 +7,13 @@ use std::{
 use ureq;
 
 const INPUT_DIR: &str = "input/";
-const AOC_2015_BASE_URL: &str = "https://adventofcode.com/2015";
+const AOC_BASE_URL: &str = "https://adventofcode.com";
+
+pub trait Solver {
+    fn level1(&self, input: String) -> String;
+
+    fn level2(&self, input: String) -> String;
+}
 
 pub fn download_all_inputs() {
     for day in 1..=25 {
@@ -29,7 +35,8 @@ impl std::fmt::Display for Level {
     }
 }
 
-pub fn download_input(day: i8) {
+pub fn download_input(day: u8) {
+    let year = 2026;
     let output_path = format!("input/day{day}.txt");
     let output_path = Path::new(&output_path);
     if output_path.exists() {
@@ -47,7 +54,7 @@ pub fn download_input(day: i8) {
         .unwrap();
 
     let token = get_token();
-    let res = ureq::get(format!("{AOC_2015_BASE_URL}/day/{day}/input"))
+    let res = ureq::get(format!("{AOC_BASE_URL}/{year}/day/{day}/input"))
         .header("Cookie", format!("session={token}"))
         .call()
         .unwrap()
@@ -59,7 +66,8 @@ pub fn download_input(day: i8) {
 }
 
 pub fn submit(day: u8, level: Level, answer: String) {
-    let url = format!("{AOC_2015_BASE_URL}/day/{day}/answer");
+    let year = 2026;
+    let url = format!("{AOC_BASE_URL}/{year}/day/{day}/answer");
     let token = get_token();
 
     let level = match level {
