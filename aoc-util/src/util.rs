@@ -10,9 +10,9 @@ const INPUT_DIR: &str = "input/";
 const AOC_BASE_URL: &str = "https://adventofcode.com";
 
 pub trait Solver {
-    fn level1(&self, input: String) -> String;
+    fn level1(&self, input: &str) -> String;
 
-    fn level2(&self, input: String) -> String;
+    fn level2(&self, input: &str) -> String;
 }
 
 pub fn download_all_inputs() {

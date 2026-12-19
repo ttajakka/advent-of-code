@@ -6,7 +6,7 @@ use aoc_util::Solver;
 pub struct Solve;
 
 impl Solver for Solve {
-    fn level1(&self, input: String) -> String {
+    fn level1(&self, input: &str) -> String {
         let mut counts = get_counts(input);
 
         counts.sort_by(|(_i1, c1), (_i2, c2)| c2.cmp(c1));
@@ -15,7 +15,7 @@ impl Solver for Solve {
         answer
     }
 
-    fn level2(&self, input: String) -> String {
+    fn level2(&self, input: &str) -> String {
         let mut counts = get_counts(input);
 
         counts.sort_by(|(_i1, c1), (_i2, c2)| c1.cmp(c2));
@@ -25,7 +25,7 @@ impl Solver for Solve {
     }
 }
 
-fn get_counts(input: String) -> Vec<(u32, i32)> {
+fn get_counts(input: &str) -> Vec<(u32, i32)> {
     let input: Vec<u32> = input
         .lines()
         .map(|l| l.parse().expect("entry should be parseable"))

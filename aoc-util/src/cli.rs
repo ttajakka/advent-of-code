@@ -45,8 +45,8 @@ impl Cli {
                     _ => panic!("level must be 1 or 2, but {level} was provided"),
                 };
                 let answer = match level {
-                    Level::One => solver.level1(input),
-                    Level::Two => solver.level2(input),
+                    Level::One => solver.level1(&input),
+                    Level::Two => solver.level2(&input),
                 };
 
                 println!("Solution for day {day}, level {level}:");
