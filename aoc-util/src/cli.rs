@@ -60,7 +60,7 @@ impl Cli {
                 }
             }
             Command::Download { first, last } => {
-                (first..=last).for_each(|day| util::download_input(day));
+                (first..=last).for_each(util::download_input);
             }
         };
     }

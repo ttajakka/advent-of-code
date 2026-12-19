@@ -10,18 +10,14 @@ impl Solver for Solve {
         let mut counts = get_counts(input);
 
         counts.sort_by(|(_i1, c1), (_i2, c2)| c2.cmp(c1));
-        let answer = (counts[0].0 * counts[1].0 * counts[2].0).to_string();
-
-        answer
+        (counts[0].0 * counts[1].0 * counts[2].0).to_string()
     }
 
     fn level2(&self, input: &str) -> String {
         let mut counts = get_counts(input);
 
-        counts.sort_by(|(_i1, c1), (_i2, c2)| c1.cmp(c2));
-        let answer = (counts[0].0 * counts[1].0 * counts[2].0).to_string();
-
-        answer
+        counts.sort_by_key(|(_, c)| *c);
+        (counts[0].0 * counts[1].0 * counts[2].0).to_string()
     }
 }
 

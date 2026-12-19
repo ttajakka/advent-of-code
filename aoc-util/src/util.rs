@@ -4,7 +4,6 @@ use std::{
     io::{BufReader, Read, Write},
     path::Path,
 };
-use ureq;
 
 const INPUT_DIR: &str = "input/";
 const AOC_BASE_URL: &str = "https://adventofcode.com";
@@ -50,6 +49,7 @@ pub fn download_input(day: u8) {
     let mut output = OpenOptions::new()
         .write(true)
         .create(true)
+        .truncate(true)
         .open(output_path)
         .unwrap();
 

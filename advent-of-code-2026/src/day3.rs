@@ -24,9 +24,8 @@ impl Solver for Solve {
                 }
             }
         }
-        let answer = counter.to_string();
 
-        answer
+        counter.to_string()
     }
 
     fn level2(&self, _input: &str) -> String {

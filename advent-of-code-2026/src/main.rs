@@ -3,9 +3,9 @@ use aoc_util::{Solver, cli::Cli};
 
 fn main() {
     let solvers: Vec<Box<dyn Solver>> = vec![
-        Box::new(day1::Solve::default()),
-        Box::new(day2::Solve::default()),
-        Box::new(day3::Solve::default()),
+        Box::new(day1::Solve),
+        Box::new(day2::Solve),
+        Box::new(day3::Solve),
     ];
     Cli::run(solvers);
 }

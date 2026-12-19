@@ -10,7 +10,7 @@ impl Solver for Solve {
             .next()
             .unwrap()
             .chars()
-            .map(|c| convert_color_to_position(c))
+            .map(convert_color_to_position)
             .collect();
 
         let answer = distance(&steps);
@@ -24,7 +24,7 @@ impl Solver for Solve {
             .next()
             .unwrap()
             .chars()
-            .map(|c| convert_color_to_position(c))
+            .map(convert_color_to_position)
             .collect();
 
         steps.sort();
