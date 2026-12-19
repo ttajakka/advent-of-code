@@ -36,6 +36,9 @@ impl Cli {
 
         match cli.command {
             Command::Solve { day, level, submit } => {
+                if solvers.len() < day as usize {
+                    panic!("Not enough solvers! Did you register day {day}?")
+                }
                 let solver = &solvers[(day - 1) as usize];
                 let input = util::load_input(day);
 
