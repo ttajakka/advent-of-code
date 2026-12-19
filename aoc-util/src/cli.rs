@@ -36,8 +36,8 @@ impl Cli {
 
         match cli.command {
             Command::Solve { day, level, submit } => {
-                let solver = &solvers[day as usize];
-                let input = "asdf".to_string();
+                let solver = &solvers[(day - 1) as usize];
+                let input = util::load_input(day);
 
                 let level = match level {
                     1 => Level::One,
@@ -48,6 +48,9 @@ impl Cli {
                     Level::One => solver.level1(input),
                     Level::Two => solver.level2(input),
                 };
+
+                println!("Solution for day {day}, level {level}:");
+                println!("{answer}");
 
                 if submit {
                     util::submit(day, level, answer);

@@ -87,7 +87,7 @@ pub fn submit(day: u8, level: Level, answer: String) {
     println!("Got response: {res}");
 }
 
-pub fn load_input(day: i8) -> String {
+pub fn load_input(day: u8) -> String {
     let input = File::open(format!("{INPUT_DIR}/day{day}.txt")).unwrap();
     let mut reader = BufReader::new(input);
     let mut out = String::new();
