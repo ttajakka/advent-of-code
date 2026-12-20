@@ -7,6 +7,7 @@ fn main() {
         Box::new(day2::Solve),
         Box::new(day3::Solve),
         Box::new(day4::Solve),
+        Box::new(day5::Solve),
     ];
     Cli::run(solvers);
 }
