@@ -28,8 +28,33 @@ impl Solver for Solve {
         values.iter().sum::<u32>().to_string()
     }
 
-    fn level2(&self, _input: &str) -> String {
-        todo!()
+    fn level2(&self, input: &str) -> String {
+        const MAX_DISPLAY: u32 = 9999;
+        let buttons = parse_buttons(input);
+        // `values` holds values we've seen
+        let mut values = BTreeSet::new();
+        // `queue` holds values we've seen but haven't used to generate new values yet.
+        // Every time a new value is encountered, it's entered into both `values` and `queue`.
+        // If we encounter a value that either is too large or is already in `values`,
+        // we discard it.
+        let mut queue = Vec::new();
+
+        let s = S(0);
+
+        values.insert(s.get());
+        queue.push(s);
+
+        while queue.len() > 0 {
+            let s = queue.pop().expect("queue wasn't supposed to be empty.");
+            for b in buttons.iter() {
+                let new = s.press(b);
+                if new.get() <= MAX_DISPLAY && values.insert(new.get()) {
+                    queue.push(new);
+                }
+            }
+        }
+
+        values.iter().sum::<u32>().to_string()
     }
 }
 
