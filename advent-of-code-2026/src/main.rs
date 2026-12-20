@@ -1,4 +1,4 @@
-use advent_of_code_2026::{day1, day2, day3};
+use advent_of_code_2026::*;
 use aoc_util::{Solver, cli::Cli};
 
 fn main() {
@@ -6,6 +6,7 @@ fn main() {
         Box::new(day1::Solve),
         Box::new(day2::Solve),
         Box::new(day3::Solve),
+        Box::new(day4::Solve),
     ];
     Cli::run(solvers);
 }
