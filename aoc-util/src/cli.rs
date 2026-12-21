@@ -17,6 +17,8 @@ pub struct Cli {
 pub enum Command {
     Solve {
         #[arg(long)]
+        save: bool,
+        #[arg(long)]
         submit: bool,
         day: u8,
         level: u8,
@@ -35,7 +37,12 @@ impl Cli {
         let cli = Cli::parse();
 
         match cli.command {
-            Command::Solve { day, level, submit } => {
+            Command::Solve {
+                day,
+                level,
+                save,
+                submit,
+            } => {
                 if solvers.len() < day as usize {
                     panic!("Not enough solvers! Did you register day {day}?")
                 }
@@ -54,6 +61,16 @@ impl Cli {
 
                 println!("Solution for day {day}, level {level}:");
                 println!("{answer}");
+
+                if save {
+                    util::save_answer(&day, &level, &answer).expect("saving answer should work");
+                }
+
+                if let Some(answer_on_disk) =
+                    util::load_answer(&day, &level).expect("answer should be correct")
+                {
+                    assert_eq!(answer_on_disk, answer);
+                }
 
                 if submit {
                     util::submit(day, level, answer);

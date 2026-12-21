@@ -6,6 +6,7 @@ use std::{
 };
 
 const INPUT_DIR: &str = "input/";
+const ANSWER_DIR: &str = "answers/";
 const AOC_BASE_URL: &str = "https://adventofcode.com";
 
 pub trait Solver {
@@ -94,6 +95,34 @@ pub fn load_input(day: u8) -> String {
     reader.read_to_string(&mut out).unwrap();
 
     out
+}
+
+pub fn save_answer(day: &u8, level: &Level, answer: &str) -> std::io::Result<()> {
+    let output_path = format!("{ANSWER_DIR}/day{day}_level{level}.txt");
+    let output_path = Path::new(&output_path);
+
+    if !fs::exists(ANSWER_DIR).unwrap() {
+        fs::create_dir(ANSWER_DIR).unwrap();
+    }
+
+    let mut output = OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .open(output_path)?;
+
+    write!(&mut output, "{answer}")?;
+
+    Ok(())
+}
+
+pub fn load_answer(day: &u8, level: &Level) -> Result<Option<String>, std::io::Error> {
+    let file_path = format!("{ANSWER_DIR}/day{day}_level{level}.txt");
+    if !fs::exists(ANSWER_DIR).unwrap() || !fs::exists(&file_path).unwrap() {
+        return Ok(None);
+    }
+
+    Ok(Some(fs::read_to_string(file_path)?.trim().to_string()))
 }
 
 fn get_token() -> String {
