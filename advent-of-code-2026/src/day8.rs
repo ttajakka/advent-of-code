@@ -6,13 +6,27 @@ impl Solver for Solve {
     fn level1(&self, input: &str) -> String {
         let (seed, password_start, password_length) = parse_input(input);
 
-        let password = genereate_password(&seed, password_start, password_length);
+        let password = generate_password(&seed, password_start, password_length);
 
         password
     }
 
-    fn level2(&self, _input: &str) -> String {
-        todo!()
+    fn level2(&self, input: &str) -> String {
+        // let seed = "abcde";
+        // let password_start = 60;
+        // let password_length = 8;
+
+        let (seed, password_start, password_length) = parse_input(input);
+
+        const PASSWORD_START_OFFSET: usize = 100000000000000;
+
+        let password = generate_password(
+            &seed,
+            PASSWORD_START_OFFSET + password_start,
+            password_length,
+        );
+
+        password
     }
 }
 
@@ -30,16 +44,34 @@ fn parse_input(input: &str) -> (String, usize, usize) {
     (seed, password_start, password_length)
 }
 
-fn genereate_password(seed: &str, password_start: usize, password_length: usize) -> String {
-    let mut input = seed.to_string();
+fn length_of_level(initial_length: usize, level: usize) -> usize {
+    initial_length + level * (level + 1) / 2
+}
 
-    let mut n: usize = 1;
-    while input.len() < password_start + password_length - 1 {
-        let slice: String = input[n - 1..n - 1 + n].chars().rev().collect();
-        input += &slice;
+fn required_level(initial_length: usize, required_length: usize) -> usize {
+    ((((8 * required_length - 8 * initial_length + 1) as f64).sqrt() - 1.0) / 2.0).ceil() as usize
+}
 
-        n += 1;
+fn find_char_at_index_and_level(initial: &str, index: usize, level: usize) -> char {
+    let mut level = level;
+    let mut index = index;
+
+    while level > 0 {
+        let prev_len = length_of_level(initial.len(), level - 1);
+
+        if index >= prev_len {
+            index = 2 * level - 2 - (index - prev_len);
+        }
+        level -= 1;
     }
 
-    input[password_start - 1..password_start - 1 + password_length].to_string()
+    initial.chars().nth(index).expect("something's wrong")
+}
+
+fn generate_password(seed: &str, password_start: usize, password_length: usize) -> String {
+    let level = required_level(seed.len(), password_start + password_length - 1);
+
+    (password_start - 1..password_start - 1 + password_length)
+        .map(|i| find_char_at_index_and_level(seed, i, level))
+        .collect()
 }
